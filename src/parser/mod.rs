@@ -17509,6 +17509,7 @@ impl<'a> Parser<'a> {
         } else if self.parse_keyword(Keyword::CHARACTERISTICS) {
             self.expect_keywords(&[Keyword::AS, Keyword::TRANSACTION])?;
             return Ok(Set::SetTransaction {
+                scope: None,
                 modes: self.parse_transaction_modes()?,
                 snapshot: None,
                 session: true,
@@ -17518,6 +17519,7 @@ impl<'a> Parser<'a> {
             if self.parse_keyword(Keyword::SNAPSHOT) {
                 let snapshot_id = self.parse_value()?;
                 return Ok(Set::SetTransaction {
+                    scope,
                     modes: vec![],
                     snapshot: Some(snapshot_id),
                     session: false,
@@ -17525,6 +17527,7 @@ impl<'a> Parser<'a> {
                 .into());
             }
             return Ok(Set::SetTransaction {
+                scope,
                 modes: self.parse_transaction_modes()?,
                 snapshot: None,
                 session: false,
